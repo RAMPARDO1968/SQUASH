@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Gravity Roach Smasher - Playable Prototype</title>
+    <!-- Google Fonts for modern styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-background"></div>
+
+    <div class="game-container">
+        <!-- Top HUD -->
+        <header class="hud-header">
+            <div class="hud-left">
+                <div class="hud-card">
+                    <span class="hud-label">רמה</span>
+                    <span class="hud-value" id="level-val">1</span>
+                </div>
+                <div class="hud-card">
+                    <span class="hud-label">תיקנים נותרו</span>
+                    <span class="hud-value" id="remaining-val">0</span>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <h1 class="logo-title">ANTI-GRAVITY</h1>
+            </div>
+
+            <div class="hud-right">
+                <div class="lives-container" id="lives-box">
+                    <i class="fa-solid fa-heart active"></i>
+                    <i class="fa-solid fa-heart active"></i>
+                    <i class="fa-solid fa-heart active"></i>
+                </div>
+                <div class="hud-card score-card">
+                    <span class="hud-label">ניקוד</span>
+                    <span class="hud-value" id="score-val">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Canvas Game viewport -->
+        <main class="viewport-area">
+            <canvas id="game-canvas"></canvas>
+        </main>
+    </div>
+
+    <!-- Menus Overlay -->
+    <div class="overlayactive" id="menu-overlay">
+        <div class="menu-content">
+            <h2 class="menu-title">ROACH SMASHER</h2>
+            <p class="menu-subtitle">מעך את כל התיקנים! השמר מבריחתם.</p>
+            
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">שיא רמה</span>
+                    <span class="stat-val" id="best-level-val">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">שיא ניקוד</span>
+                    <span class="stat-val" id="best-score-val">0</span>
+                </div>
+            </div>
+
+            <div class="settings-panel">
+                <div class="setting-row">
+                    <label for="sound-toggle"><i class="fa-solid fa-volume-high"></i> אפקטים קוליים</label>
+                    <input type="checkbox" id="sound-toggle" checked>
+                </div>
+            </div>
+
+            <button class="action-btn" id="start-btn">התחל משחק</button>
+        </div>
+    </div>
+
+    <!-- Level Complete Overlay -->
+    <div class="overlay" id="win-overlay">
+        <div class="menu-content success">
+            <div class="trophy-icon"><i class="fa-solid fa-trophy"></i></div>
+            <h2 class="menu-title">השלב הושלם!</h2>
+            <p class="menu-subtitle">רפלקסים מצוינים!</p>
+            
+            <button class="action-btn green-btn" id="next-level-btn">עבור לשלב הבא</button>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay" id="fail-overlay">
+        <div class="menu-content danger">
+            <div class="skull-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+            <h2 class="menu-title">המשחק נגמר</h2>
+            <p class="menu-subtitle">התיקנים גברו על ההגנות שלך.</p>
+            
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">ניקוד סופי</span>
+                    <span class="stat-val" id="final-score-val">0</span>
+                </div>
+            </div>
+
+            <button class="action-btn orange-btn" id="retry-btn">נסה שוב</button>
+            <button class="text-btn" id="menu-btn">תפריט ראשי</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
